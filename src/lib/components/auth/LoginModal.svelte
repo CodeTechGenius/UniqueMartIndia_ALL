@@ -3,6 +3,7 @@
   import { X, Phone, Shield, ArrowRight, Check } from 'lucide-svelte'
   import { showLoginModal } from '$lib/stores/ui.js'
   import { createEventDispatcher } from 'svelte'
+  import {loginUser} from '../../../store/store'
   
   const dispatch = createEventDispatcher()
   
@@ -11,10 +12,11 @@
   let phoneNumber = ''
   let otp = ''
   let isLoading = false
+  let otpData=''
   let error = ''
   let countdown = 0
   let countdownInterval
-  
+  let otpErrorMsg=""
   // OTP input references
   let otpInputs = []
   
@@ -52,8 +54,10 @@
     
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      
+      let response = await fetch(`/api/login?mobileNo=${phoneNumber}`)
+      let {error,errorMsg,data} = await response.json()
+      otpData = data
+    
       // Mock success
       step = 'otp'
       startCountdown()
@@ -93,9 +97,21 @@
     
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      
+      let response = await fetch(`/api/login`,{
+        method: 'POST',
+        headers: {
+            "content-type":"application/json"
+        },
+        body: JSON.stringify({mobileNo:phoneNumber,id:otpData.id,otp})
+      })
+      let {error:lerror,errorMsg,login} = await response.json()
+       if(lerror) {
+        error=errorMsg
+        return
+       }
+      if(login){
       // Mock success
+      $loginUser=phoneNumber
       step = 'success'
       
       // Auto close after success
@@ -104,7 +120,7 @@
         // Dispatch login success event
         dispatch('loginSuccess', { phone: phoneNumber })
       }, 2000)
-      
+    }
     } catch (err) {
       error = 'Invalid OTP. Please try again.'
       otp = ''
@@ -257,7 +273,7 @@
                   type="tel"
                   bind:value={phoneNumber}
                   on:input={handlePhoneInput}
-                  placeholder="98765 43210"
+                  placeholder="XXXXXXXXXX"
                   maxlength="11"
                   class="w-full pl-12 pr-4 py-4 border border-gray-300 dark:border-gray-600 rounded-2xl 
                          bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent
@@ -300,7 +316,7 @@
         {:else if step === 'otp'}
           <!-- OTP Verification Step -->
           <form on:submit|preventDefault={verifyOTP} class="space-y-6">
-            
+            {otpData.otp}
             <!-- OTP Inputs -->
             <div>
               <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">

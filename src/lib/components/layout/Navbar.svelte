@@ -15,28 +15,42 @@
   const uniqueProducts = [
     {
       name: "Custom T-Shirts",
-      slug: "custom-tshirts",
+      slug: "customize",
       icon: Shirt,
       description: "Design your own style",
       color: "from-purple-500 to-pink-500"
     },
     {
-      name: "Camping Tables",
-      slug: "outdoor-aluminum-folding-table",
+      name: "Sale",
+      slug: "sale",
       icon: Tent,
       description: "Portable picnic solutions",
       color: "from-green-500 to-blue-500"
     },
     {
-      name: "BIKE BLAZER Covers",
-      slug: "bike-blazer-cover",
+      name: "Categories",
+      slug: "categories",
+      icon: Tent,
+      description: "Portable picnic solutions",
+      color: "from-green-500 to-blue-500"
+    },
+    {
+      name: "Trending",
+      slug: "trending",
       icon: Bike,
       description: "Waterproof protection",
       color: "from-blue-500 to-cyan-500"
     },
       {
-      name: "Custom Mugs",
-      slug: "custom-mugs",
+      name: "About",
+      slug: "about",
+      icon: CupSoda,
+      description: "Perfect for gifts and daily use",
+      color: "from-blue-500 to-cyan-500"
+    },
+      {
+      name: "Contact",
+      slug: "contact",
       icon: CupSoda,
       description: "Perfect for gifts and daily use",
       color: "from-blue-500 to-cyan-500"
@@ -64,7 +78,7 @@
   }
   
   function navigateToProduct(slug) {
-    goto(`/products/${slug}`)
+    goto(`/${slug}`)
     showProductsDropdown = false
     mobileMenuOpen = false
   }

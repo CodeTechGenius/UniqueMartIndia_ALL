@@ -3,6 +3,9 @@
 		"src/routes/+page.js"
 	],
 	"/about": [],
+	"/api/login": [
+		"src/routes/api/login/+server.js"
+	],
 	"/cart": [],
 	"/categories": [],
 	"/categories/[slug]": [

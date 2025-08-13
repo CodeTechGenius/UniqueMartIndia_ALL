@@ -1,0 +1,23 @@
+{
+	"/": [
+		"src/routes/+page.js"
+	],
+	"/about": [],
+	"/cart": [],
+	"/categories": [],
+	"/categories/[slug]": [
+		"src/routes/categories/[slug]/+page.js"
+	],
+	"/contact": [],
+	"/customize": [
+		"src/routes/customize/+page.js"
+	],
+	"/help": [],
+	"/profile": [],
+	"/profile/orders": [],
+	"/profile/settings": [],
+	"/sale": [],
+	"/search": [],
+	"/trending": [],
+	"/wishlist": []
+}

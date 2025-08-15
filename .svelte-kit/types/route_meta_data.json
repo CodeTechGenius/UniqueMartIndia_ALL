@@ -3,6 +3,15 @@
 		"src/routes/+page.js"
 	],
 	"/about": [],
+	"/admin": [],
+	"/admin/inventory": [],
+	"/admin/inventory/add": [],
+	"/admin/inventory/[id]": [],
+	"/admin/orders": [],
+	"/admin/orders/pending": [],
+	"/admin/orders/processing": [],
+	"/admin/orders/[id]": [],
+	"/admin/settings": [],
 	"/api/login": [
 		"src/routes/api/login/+server.js"
 	],

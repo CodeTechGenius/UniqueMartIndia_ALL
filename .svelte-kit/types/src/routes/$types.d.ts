@@ -12,8 +12,8 @@ type EnsureDefined<T> = T extends null | undefined ? {} : T;
 type OptionalUnion<U extends Record<string, any>, A extends keyof U = U extends U ? keyof U : never> = U extends unknown ? { [P in Exclude<A, keyof U>]?: never } & U : never;
 export type Snapshot<T = any> = Kit.Snapshot<T>;
 type PageParentData = EnsureDefined<LayoutData>;
-type LayoutRouteId = RouteId | "/" | "/about" | "/cart" | "/categories" | "/categories/[slug]" | "/contact" | "/customize" | "/help" | "/profile" | "/profile/orders" | "/profile/settings" | "/sale" | "/search" | "/trending" | "/wishlist" | null
-type LayoutParams = RouteParams & { slug?: string }
+type LayoutRouteId = RouteId | "/" | "/about" | "/admin" | "/admin/inventory" | "/admin/inventory/add" | "/admin/inventory/[id]" | "/admin/orders" | "/admin/orders/pending" | "/admin/orders/processing" | "/admin/orders/[id]" | "/admin/settings" | "/cart" | "/categories" | "/categories/[slug]" | "/contact" | "/customize" | "/help" | "/profile" | "/profile/orders" | "/profile/settings" | "/sale" | "/search" | "/trending" | "/wishlist" | null
+type LayoutParams = RouteParams & { id?: string; slug?: string }
 type LayoutParentData = EnsureDefined<{}>;
 
 export type PageServerData = null;

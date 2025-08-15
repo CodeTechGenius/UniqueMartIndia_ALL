@@ -18,27 +18,46 @@ export const nodes = [
 	() => import('./nodes/14'),
 	() => import('./nodes/15'),
 	() => import('./nodes/16'),
-	() => import('./nodes/17')
+	() => import('./nodes/17'),
+	() => import('./nodes/18'),
+	() => import('./nodes/19'),
+	() => import('./nodes/20'),
+	() => import('./nodes/21'),
+	() => import('./nodes/22'),
+	() => import('./nodes/23'),
+	() => import('./nodes/24'),
+	() => import('./nodes/25'),
+	() => import('./nodes/26'),
+	() => import('./nodes/27')
 ];
 
 export const server_loads = [];
 
 export const dictionary = {
-		"/": [3],
-		"/about": [4],
-		"/cart": [5],
-		"/categories": [6],
-		"/categories/[slug]": [7,[2]],
-		"/contact": [8],
-		"/customize": [9],
-		"/help": [10],
-		"/profile": [11],
-		"/profile/orders": [12],
-		"/profile/settings": [13],
-		"/sale": [14],
-		"/search": [15],
-		"/trending": [16],
-		"/wishlist": [17]
+		"/": [4],
+		"/about": [5],
+		"/admin": [6,[2]],
+		"/admin/inventory": [7,[2]],
+		"/admin/inventory/add": [8,[2]],
+		"/admin/inventory/[id]": [9,[2]],
+		"/admin/orders": [10,[2]],
+		"/admin/orders/pending": [11,[2]],
+		"/admin/orders/processing": [12,[2]],
+		"/admin/orders/[id]": [13,[2]],
+		"/admin/settings": [14,[2]],
+		"/cart": [15],
+		"/categories": [16],
+		"/categories/[slug]": [17,[3]],
+		"/contact": [18],
+		"/customize": [19],
+		"/help": [20],
+		"/profile": [21],
+		"/profile/orders": [22],
+		"/profile/settings": [23],
+		"/sale": [24],
+		"/search": [25],
+		"/trending": [26],
+		"/wishlist": [27]
 	};
 
 export const hooks = {

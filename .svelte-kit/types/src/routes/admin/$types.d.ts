@@ -12,7 +12,7 @@ type EnsureDefined<T> = T extends null | undefined ? {} : T;
 type OptionalUnion<U extends Record<string, any>, A extends keyof U = U extends U ? keyof U : never> = U extends unknown ? { [P in Exclude<A, keyof U>]?: never } & U : never;
 export type Snapshot<T = any> = Kit.Snapshot<T>;
 type PageParentData = Omit<EnsureDefined<import('../$types.js').LayoutData>, keyof LayoutData> & EnsureDefined<LayoutData>;
-type LayoutRouteId = RouteId | "/admin" | "/admin/inventory" | "/admin/inventory/add" | "/admin/inventory/[id]" | "/admin/orders" | "/admin/orders/pending" | "/admin/orders/processing" | "/admin/orders/[id]" | "/admin/settings"
+type LayoutRouteId = RouteId | "/admin" | "/admin/analytics/customers" | "/admin/analytics/products" | "/admin/analytics/sales" | "/admin/analytics/traffic" | "/admin/inventory" | "/admin/inventory/add" | "/admin/inventory/alerts" | "/admin/inventory/categories" | "/admin/inventory/import" | "/admin/inventory/[id]" | "/admin/orders" | "/admin/orders/delivered" | "/admin/orders/pending" | "/admin/orders/processing" | "/admin/orders/returns" | "/admin/orders/shipped" | "/admin/orders/[id]" | "/admin/products" | "/admin/products/add" | "/admin/products/reviews" | "/admin/products/[id]/edit" | "/admin/settings" | "/admin/settings/email" | "/admin/settings/general" | "/admin/settings/payments" | "/admin/settings/shipping"
 type LayoutParams = RouteParams & { id?: string }
 type LayoutParentData = EnsureDefined<import('../$types.js').LayoutData>;
 
